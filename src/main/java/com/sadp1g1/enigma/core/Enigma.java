@@ -50,4 +50,25 @@ public final class Enigma {
         return (char) ('A' + c);
     }
 
+    public String process(String text) {
+        String upper = text.toUpperCase();
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < upper.length(); i++) {
+            char ch = upper.charAt(i);
+            if (ch >= 'A' && ch <= 'Z') {
+                result.append(press(ch));
+            } else {
+                result.append(ch);
+            }
+        }
+        return result.toString();
+    }
+
+    public String positions() {
+        char l = (char) ('A' + leftPos);
+        char m = (char) ('A' + middlePos);
+        char r = (char) ('A' + rightPos);
+        return "" + l + m + r;
+    }
+
 }

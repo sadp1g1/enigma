@@ -21,17 +21,21 @@
     <!-- Libraries -->
     <dependencies>
         <!-- JavaFX: windows and UI controls -->
+
+        <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-        <!-- JavaFX: FXML layout loading -->
+
+        <!-- Apache Batik: SVG support -->
         <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
-            <version>${javafx.version}</version>
+            <groupId>org.apache.xmlgraphics</groupId>
+            <artifactId>batik-codec</artifactId>
+            <version>1.20</version>
         </dependency>
+
         <!-- JUnit 5: tests only -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -43,7 +47,21 @@
 
     <!-- Build tools -->
     <build>
+        <finalName>enigma</finalName>
         <plugins>
+            <!-- Build a runnable jar: java -jar enigma.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.sadp1g1.enigma.ui.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
             <!-- Compile for Java 21 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -67,4 +85,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
